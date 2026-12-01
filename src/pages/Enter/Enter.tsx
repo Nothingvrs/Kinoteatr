@@ -1,13 +1,18 @@
 import Form from '../../components/Form/Form';
 import Headling from '../../components/Headling/Headling';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { userActions } from '../../store/user.slice';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '../../store/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '../../store/store';
 
 function Enter() {
 	const dispatch = useDispatch<AppDispatch>();
 	const navigate = useNavigate();
+	const isLogined = useSelector((s: RootState) => s.user.isLogined);
+
+	if (isLogined) {
+		return <Navigate to="/search" replace />;
+	}
 
 	function addProfile(name: string) {
 			dispatch(userActions.login({

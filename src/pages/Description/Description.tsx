@@ -29,6 +29,9 @@ function Description() {
 	};
 
 	const [card, setCard] = useState<MovieModel>(initialCard);
+	if (card.IMDB_ID !== loaded.IMDB_ID) {
+		setCard(initialCard);
+	}
 
 	return (
 		<div className={styles['wrapper']}>
@@ -62,13 +65,34 @@ function Description() {
 						<p className={styles['description-title']}>Дата выхода</p>
 						<p className={styles['description-text']}>{card.date}</p>
 					</div>
-					{card.duration && <div className={styles['description-wrapper']}>
-						<p className={styles['description-title']}>Длительность</p>
-						<p className={styles['description-text']}>{card.duration}</p>
-					</div>}
+					{card.isSeries ? (
+						<>
+							<div className={styles['description-wrapper']}>
+								<p className={styles['description-title']}>Сезоны</p>
+								<p className={styles['description-text']}>{card.seasons || '—'}</p>
+							</div>
+							<div className={styles['description-wrapper']}>
+								<p className={styles['description-title']}>Серии в сезонах</p>
+								<p className={styles['description-text']}>{card.episodes || '—'}</p>
+							</div>
+						</>
+					) : (
+						<div className={styles['description-wrapper']}>
+							<p className={styles['description-title']}>Длительность</p>
+							<p className={styles['description-text']}>{card.duration || '—'}</p>
+						</div>
+					)}
 					<div className={styles['description-wrapper']}>
 						<p className={styles['description-title']}>Жанр</p>
 						<p className={styles['description-text']}>{card.genre}</p>
+					</div>
+					<div className={styles['description-wrapper']}>
+						<p className={styles['description-title']}>Режиссёр</p>
+						<p className={styles['description-text']}>{card.director || '—'}</p>
+					</div>
+					<div className={styles['description-wrapper']}>
+						<p className={styles['description-title']}>В ролях</p>
+						<p className={styles['description-text']}>{card.actors || '—'}</p>
 					</div>
 				</div>
 			</div>

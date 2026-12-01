@@ -1,0 +1,21 @@
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.icon {
+	flex-shrink: 0;
+}
+
+.text {
+	font-family: 'Poppins', sans-serif;
+	font-size: 22px;
+	font-weight: 600;
+	color: #fff;
+	letter-spacing: 0.5px;
+}
+
+.accent {
+	color: #7B6EF6;
+}

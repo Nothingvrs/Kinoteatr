@@ -8,7 +8,7 @@ function LoginLayout() {
 	return (
 		<>
 			<Header>
-				<Logo img={'/logo.svg'} />
+				<Logo />
 				<Menu />
 			</Header>
 			<div className={styles['container']}>

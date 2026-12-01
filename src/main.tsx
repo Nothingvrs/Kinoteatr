@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import Layout from './layouts/Layout/Layout.js';
 import './index.css';
-import { RouterProvider, createHashRouter } from 'react-router-dom';
+import { RouterProvider, createHashRouter, Navigate } from 'react-router-dom';
 import Enter from './pages/Enter/Enter.js';
 import Favourite from './pages/Favourite/Favourite.js';
 import Search from './pages/Search/Search.js';
@@ -32,7 +32,7 @@ const router = createHashRouter([
 		children: [
 			{
 				path: '/',
-				element: <Enter/>
+				element: <Navigate to="/search" replace />
 			},
 			{
 				path: '/favourite',

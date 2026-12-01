@@ -2,7 +2,7 @@ import { UserState } from './user.slice';
 
 const defaultState = {
 		name: '', 
-		isLogined: true, 
+		isLogined: false, 
 		favourites: []
 	}
 
